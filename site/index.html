@@ -57,6 +57,7 @@ details{border-bottom:1px solid var(--linha)}summary{cursor:pointer;padding:16px
 .fim{background:var(--fundo);color:#fff}.fim .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer{background:var(--fundo);color:#fff;padding:0 max(5vw,16px) 96px;font-size:15px}footer .in{border-top:1px solid #ffffff44;padding-top:20px}
 .flutua{position:fixed;z-index:9;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 6px 18px #0216308c;transition:transform .15s}.flutua:hover{transform:scale(1.07)}
+address{font-style:normal;margin-top:8px}
 [hidden]{display:none!important}
 @media(max-width:940px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.sobre .in{grid-template-columns:minmax(0,1fr)}}
@@ -133,6 +134,7 @@ const CONFIG = {
   marca: 'FCX Imobiliária',        // nome exibido no rodapé
   corretor: 'Gabriel Baruch',
   creci: '287.495-F',
+  endereco: 'Av. Harry Forssell, 1053 - Belas Artes, Itanhaém - SP',
   pixel: '',                       // ID do Pixel da Meta, só números. Vazio = desligado
   whatsapp: '5513991424036'                     // com DDI e DDD, só números. Ex.: '5513999999999'
 };
@@ -201,6 +203,8 @@ let area='inicio';
 const evento=(nome,tipo='track')=>{if(temPixel)fbq(tipo,nome,{content_category:area})};
 $('rodape').textContent=CONFIG.marca+' · '+CONFIG.corretor+', CRECI-SP '+CONFIG.creci+' · Itanhaém e região · ';
 const w=document.createElement('a');w.href='https://wa.me/'+CONFIG.whatsapp;w.textContent='WhatsApp '+CONFIG.whatsapp.replace(/^55(\d\d)(\d{5})(\d{4})$/,'($1) $2-$3');w.target='_blank';w.rel='noopener';$('rodape').append(w);
+const mapa=document.createElement('a');mapa.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.endereco);mapa.textContent='Ver no mapa';mapa.target='_blank';mapa.rel='noopener';
+const local=document.createElement('address');local.append(CONFIG.endereco+' · ',mapa);$('rodape').append(local);
 w.onclick=()=>evento('Contact');
 $('flutua').onclick=()=>evento('Contact');
 if(temPixel){const a=document.createElement('p');a.textContent='Esta página usa o Pixel da Meta para medir o resultado dos anúncios. As respostas do formulário não são enviadas à Meta.';a.style.marginTop='8px';$('rodape').append(a)}
